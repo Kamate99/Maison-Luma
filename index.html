@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison Luma — Boutique en ligne</title>
+  <meta name="description" content="Maison Luma : électronique, bijoux et vêtements sélectionnés avec soin. Boutique de démonstration avec panier interactif.">
+  <meta name="theme-color" content="#1C1917">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C1917'/%3E%3Cpath d='M9 23V9l7 9 7-9v14' fill='none' stroke='%23F5D78E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<!-- ===== Sprite d'icônes SVG (jeu unique, trait 1.75) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2.2 2.2L15 10.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#catalogue">Aller au catalogue</a>
+
+<!-- ===== EN-TÊTE / NAVIGATION ===== -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#accueil" aria-label="Maison Luma, retour à l'accueil">
+      <span class="logo-mark" aria-hidden="true">L</span><span class="logo-text">Maison Luma</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <button class="cart-btn" id="cart-toggle" type="button" aria-controls="cart-drawer" aria-expanded="false" aria-label="Ouvrir le panier, 0 article">
+      <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+      <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== SECTION D'ACCUEIL ===== -->
+  <section class="hero" id="accueil" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Sélection permanente</p>
+        <h1 id="hero-title">L'essentiel, choisi avec soin.</h1>
+        <p class="hero-lead">Électronique, bijoux et vêtements réunis dans une boutique pensée pour aller droit au but : chercher, comparer, commander.</p>
+        <a class="btn btn-primary" href="#catalogue">Découvrir le catalogue</a>
+        <p class="hero-stats" id="hero-stats" aria-live="polite"></p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/images/81fPKd_2AYL._AC_SL1500_.jpg" alt="" width="300" height="300">
+        <img src="assets/images/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg" alt="" width="300" height="300">
+        <img src="assets/images/81Zt42ioCgL._AC_SX679_.jpg" alt="" width="300" height="300">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION CATALOGUE ===== -->
+  <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="catalogue-title">Le catalogue</h2>
+        <p class="result-count" id="result-count" role="status"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <label class="sr-only" for="search-input">Rechercher un produit par son nom</label>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search-input" type="search" placeholder="Rechercher un produit…" autocomplete="off">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+      </div>
+
+      <!-- Grille des produits + états (chargement, erreur, vide) -->
+      <div class="product-grid" id="product-grid" aria-busy="true"></div>
+      <div class="state-box" id="state-box" hidden></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PIED DE PAGE ===== -->
+<footer class="site-footer" id="infos">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">Maison Luma</p>
+      <p>Boutique de démonstration : les commandes sont simulées et aucun paiement n'est effectué.</p>
+    </div>
+    <ul class="perks">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span id="footer-shipping">Livraison simulée</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Paiement sécurisé (simulation)</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Retours sous 30 jours (simulation)</span></li>
+    </ul>
+    <p class="footer-note">Données produits : <a href="https://fakestoreapi.com/" target="_blank" rel="noopener">FakeStoreAPI</a>. Prix affichés dans la devise retournée par l'API.</p>
+  </div>
+</footer>
+
+<!-- ===== PANIER COULISSANT ===== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <h2 id="cart-title">Votre panier</h2>
+    <button class="icon-btn" type="button" id="cart-close" aria-label="Fermer le panier"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot" hidden>
+    <div class="free-ship" id="free-ship"></div>
+    <dl class="totals">
+      <div><dt>Sous-total</dt><dd id="total-subtotal"></dd></div>
+      <div><dt id="tax-label">Taxes</dt><dd id="total-tax"></dd></div>
+      <div><dt>Livraison</dt><dd id="total-shipping"></dd></div>
+      <div class="grand"><dt>Total</dt><dd id="total-grand"></dd></div>
+    </dl>
+    <button class="btn btn-primary btn-block" type="button" id="checkout-btn">Passer la commande</button>
+  </div>
+</aside>
+
+<!-- ===== MODALE DE CONFIRMATION DE COMMANDE ===== -->
+<div class="modal-wrap" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" id="modal-dialog">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Notifications (annoncées sans voler le focus) -->
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+<p class="sr-only" id="cart-status" role="status" aria-atomic="true"></p>
+
+</body>
+</html>
